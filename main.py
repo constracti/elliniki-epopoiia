@@ -108,5 +108,5 @@ r += '</body>\n'
 
 r += '</html>\n'
 
-with open('html/index.html', 'w') as f:
+with open('docs/index.html', 'w') as f:
 	f.write(r)
