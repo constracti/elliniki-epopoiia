@@ -1,7 +1,16 @@
 # Ελληνική Εποποιία 1940-1941
 
-## requirements
+## build
 
 ```sh
-composer require james-heinrich/getid3
+python3 -m venv .venv
+source .venv/bin/activate
+pip install eyeD3
+python main.py
+```
+
+## compress
+
+```sh
+zip elliniki-epopoiia.zip *.mp3
 ```

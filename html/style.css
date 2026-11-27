@@ -1,19 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Alegreya&display=swap');
 
 * {
-	color: Black;
+	color: black;
 	font-family: 'Alegreya', serif;
 }
-
-.flex-col {
-	display: flex;
-	flex-direction: column;
-}
-.root {
-	padding: 8px;
-}
-.leaf {
-	margin: 8px;
+a {
+	color: black;
 }
 
 body {
@@ -21,12 +13,10 @@ body {
 	background-image: url(cover.jpg);
 	background-position: top;
 	background-size: cover;
-	align-items: center;
 }
 
 h1, p, p * {
-	color: White;
-	text-align: center;
+	color: white;
 }
 
 table {
@@ -36,13 +26,13 @@ table {
 	border-width: thin;
 	width: 100%;
 }
-thead tr {
+table thead tr {
 	background-color: rgba(240, 230, 140, .75); /* Khaki */
 }
-tbody tr {
+table tbody tr {
 	background-color: rgba(255, 255, 255, .75); /* White */
 }
-tbody tr:nth-child(even) {
+table tbody tr:nth-child(even) {
 	background-color: rgba(255, 255, 224, .75); /* LightYellow */
 }
 th, td {
@@ -50,31 +40,30 @@ th, td {
 	text-align: left;
 	vertical-align: top;
 }
-table [data-colname="α/α"],
-table [data-colname="μέγεθος"],
-table [data-colname="ρυθμός"],
-table [data-colname="διάρκεια"] {
+table [data-colname="index"],
+table [data-colname="filesize"],
+table [data-colname="duration"] {
 	text-align: right;
 	white-space: nowrap;
 }
-table [data-colname="σελίδες"] {
+table [data-colname="pages"] {
 	text-align: center;
 	white-space: nowrap;
 }
 
 @media (max-width: 640px) {
-	th {
+	table thead {
 		display: none;
 	}
-	td {
+	table td {
 		display: block;
 		text-align: left !important;
 		min-height: 30px;
 		padding-left: 84px;
 		position: relative;
 	}
-	td::before {
-		content: attr(data-colname);
+	table td::before {
+		content: attr(data-coltitle);
 		position: absolute;
 		left: 4px;
 		width: 76px;
