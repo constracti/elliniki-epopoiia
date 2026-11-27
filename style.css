@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Alegreya&display=swap');
+
+* {
+	color: Black;
+	font-family: 'Alegreya', serif;
+}
+
+.flex-col {
+	display: flex;
+	flex-direction: column;
+}
+.root {
+	padding: 8px;
+}
+.leaf {
+	margin: 8px;
+}
+
+body {
+	background-attachment: fixed;
+	background-image: url(cover.jpg);
+	background-position: top;
+	background-size: cover;
+	align-items: center;
+}
+
+h1, p, p * {
+	color: White;
+	text-align: center;
+}
+
+table {
+	border-color: rgba(189, 183, 107, .75); /* DarkKhaki */
+	border-collapse: collapse;
+	border-style: solid;
+	border-width: thin;
+	width: 100%;
+}
+thead tr {
+	background-color: rgba(240, 230, 140, .75); /* Khaki */
+}
+tbody tr {
+	background-color: rgba(255, 255, 255, .75); /* White */
+}
+tbody tr:nth-child(even) {
+	background-color: rgba(255, 255, 224, .75); /* LightYellow */
+}
+th, td {
+	padding: 4px 8px;
+	text-align: left;
+	vertical-align: top;
+}
+table [data-colname="α/α"],
+table [data-colname="μέγεθος"],
+table [data-colname="ρυθμός"],
+table [data-colname="διάρκεια"] {
+	text-align: right;
+	white-space: nowrap;
+}
+table [data-colname="σελίδες"] {
+	text-align: center;
+	white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+	th {
+		display: none;
+	}
+	td {
+		display: block;
+		text-align: left !important;
+		min-height: 30px;
+		padding-left: 84px;
+		position: relative;
+	}
+	td::before {
+		content: attr(data-colname);
+		position: absolute;
+		left: 4px;
+		width: 76px;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+}
