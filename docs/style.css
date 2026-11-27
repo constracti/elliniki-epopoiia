@@ -19,6 +19,10 @@ h1, p, p * {
 	color: white;
 }
 
+.audio-btn {
+	cursor: pointer;
+}
+
 table {
 	border-color: rgba(189, 183, 107, .75); /* DarkKhaki */
 	border-collapse: collapse;

@@ -59,7 +59,7 @@ def get_column_content(column: str, file: eyed3.core.AudioFile) -> str:
 	if column == 'filesize':
 		return get_human_filesize(file.info.size_bytes)
 	if column == 'duration':
-		return get_human_duration(file.info.time_secs)
+		return '<time data-duration="{:.2f}">{:s}</time>'.format(file.info.time_secs, get_human_duration(file.info.time_secs))
 	return ''
 
 r =  '<!doctype html>\n'
@@ -72,6 +72,7 @@ r += '<meta name="author" content="constracti">\n'
 r += '<meta name="theme-color" content="Khaki">\n'
 r += '<title>Ελληνική Εποποιία 1940-1941</title>\n'
 r += '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">\n'
+r += '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">\n'
 r += '<link rel="stylesheet" href="style.css">\n'
 r += '<link rel="icon" href="cover.jpg">\n'
 r += '</head>\n'
@@ -80,6 +81,13 @@ r += '<body class="container d-flex flex-column align-items-center p-2">\n'
 r += '<h1 class="m-2 text-center">Ελληνική Εποποιία 1940-1941</h1>\n'
 r += '<p class="m-2 text-center"><i>Άγγελος Τερζάκης</i></p>\n'
 r += '<p class="m-2 text-center">Διαβάζει ο Θάνος Αθανασόπουλος για το νυχτερινό ραδιόφωνο της <a href="https://www.peradio.com/" target="_blank">Πειραϊκής Εκκλησίας</a>.</p>\n'
+r += '<div class="d-flex flex-row">\n'
+r += '<span id="prev-span" class="audio-btn m-2 bi bi-skip-start-btn"></span>\n'
+r += '<span id="back-span" class="audio-btn m-2 bi bi-rewind-btn"></span>\n'
+r += '<span id="play-span" class="audio-btn m-2 bi bi-play-btn"></span>\n'
+r += '<span id="forw-span" class="audio-btn m-2 bi bi-fast-forward-btn"></span>\n'
+r += '<span id="next-span" class="audio-btn m-2 bi bi-skip-end-btn"></span>\n'
+r += '</div>\n'
 r += '<div class="m-2">\n'
 r += '<table>\n'
 r += '<thead>\n'
@@ -93,7 +101,7 @@ r += '</thead>\n'
 r += '<tbody>\n'
 
 for name in sorted(os.listdir(config.dir)):
-	r += '<tr>\n'
+	r += '<tr class="audio-row">\n'
 	path = os.path.join(config.dir, name)
 	file = eyed3.load(path)
 	for column in column_list:
@@ -104,6 +112,7 @@ for name in sorted(os.listdir(config.dir)):
 r += '</tbody>\n'
 r += '</table>\n'
 r += '</div>\n'
+r += '<script src="script.js"></script>\n'
 r += '</body>\n'
 
 r += '</html>\n'
